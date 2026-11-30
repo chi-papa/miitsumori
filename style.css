@@ -41,11 +41,13 @@ body{
 /* ===== HEADER ===== */
 .app-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap}
 .app-logo{
-  width:34px;height:34px;background:var(--accent);border-radius:6px;
+  width:34px;height:34px;border-radius:6px;
   display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:15px;
-  transition:background .3s var(--ease), transform .2s var(--ease);flex-shrink:0;
-  user-select:none;
+  overflow:hidden;flex-shrink:0;user-select:none;
+  transition:transform .2s var(--ease);
+}
+.app-logo img{
+  width:100%;height:100%;object-fit:contain;display:block;
 }
 .app-logo:hover{transform:rotate(-4deg) scale(1.05)}
 .app-title{font-size:16px;font-weight:600;letter-spacing:0.02em}
@@ -171,7 +173,7 @@ body{
 .del-btn:hover{color:var(--danger);background:var(--danger-bg);transform:scale(1.1)}
 .del-btn:active{transform:scale(0.92)}
 .add-item-btn{
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;gap:4px;
   font-size:12px;padding:7px 14px;margin-top:10px;cursor:pointer;
   background:var(--accent-light);color:var(--accent);border:1px solid transparent;
   border-radius:6px;font-weight:600;transition:all .2s var(--ease);user-select:none;
