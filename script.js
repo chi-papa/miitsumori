@@ -20,7 +20,7 @@ const SK_CNT_RCP = 'doc_counter_rcp';
 
 const DOC_CONFIG = {
   estimate: {
-    logo:'<i class="fa-solid fa-file-invoice-dollar"></i>', title:'見積書作成', docName:'見積書', badge:'ESTIMATE', badgeClass:'est',
+    title:'見積書作成', docName:'見積書', badge:'ESTIMATE', badgeClass:'est',
     prefix:'EST', cntKey:SK_CNT_EST,
     sectionTitle:'見積情報', noLabel:'見積番号', date1Label:'発行日', date2Label:'有効期限', toLabel:'送り先',
     grandLabel:'合計（税込）',
@@ -28,7 +28,7 @@ const DOC_CONFIG = {
     defaultNotes:'【注意事項】\n\n・納期は目安であり、諸事情により前後する場合がございます。あらかじめご了承ください。\n・本見積書の有効期限内であっても、メーカーの価格改定・為替変動・原材料費の高騰等、当社の仕入れコストに影響する外的要因が生じた場合は、金額を変更させていただく場合がございます。その際は速やかにご連絡いたします。\n・現在、中東情勢等の影響により在庫の確保が不安定な状況が続いております。本見積書記載の数量はお見積り段階での目安であり、ご注文数量の確約はご注文受付後の在庫確認をもって確定とさせていただきます。在庫状況によってはご希望数量に添えない場合がございますので、あらかじめご了承ください。'
   },
   invoice: {
-    logo:'<i class="fa-solid fa-file-invoice"></i>', title:'請求書作成', docName:'請求書', badge:'INVOICE', badgeClass:'inv',
+    title:'請求書作成', docName:'請求書', badge:'INVOICE', badgeClass:'inv',
     prefix:'INV', cntKey:SK_CNT_INV,
     sectionTitle:'請求情報', noLabel:'請求書番号', date1Label:'発行日', date2Label:'お支払い期限', toLabel:'請求先',
     grandLabel:'ご請求金額（税込）',
@@ -36,7 +36,7 @@ const DOC_CONFIG = {
     defaultNotes:'・お振込手数料はご負担いただきますようお願いいたします。\n・ご不明な点がございましたらお気軽にお問い合わせください。'
   },
   delivery: {
-    logo:'<i class="fa-solid fa-truck-fast"></i>', title:'納品書作成', docName:'納品書', badge:'DELIVERY SLIP', badgeClass:'del',
+    title:'納品書作成', docName:'納品書', badge:'DELIVERY SLIP', badgeClass:'del',
     prefix:'DEL', cntKey:SK_CNT_DEL,
     sectionTitle:'納品情報', noLabel:'納品書番号', date1Label:'発行日', date2Label:'納品日', toLabel:'納品先',
     grandLabel:'合計（税込）',
@@ -44,7 +44,7 @@ const DOC_CONFIG = {
     defaultNotes:'・上記の通り納品いたしました。内容をご確認の上、万が一不備がございましたらご連絡ください。'
   },
   receipt: {
-    logo:'<i class="fa-solid fa-receipt"></i>', title:'領収書作成', docName:'領収書', badge:'RECEIPT', badgeClass:'rcp',
+    title:'領収書作成', docName:'領収書', badge:'RECEIPT', badgeClass:'rcp',
     prefix:'RCP', cntKey:SK_CNT_RCP,
     sectionTitle:'領収情報', noLabel:'領収書番号', date1Label:'領収日', date2Label:'', toLabel:'宛名',
     grandLabel:'領収金額（税込）',
@@ -178,7 +178,6 @@ function switchDocType(type){
   root.style.setProperty('--accent',       cfg.accent);
   root.style.setProperty('--accent-light', cfg.accentLight);
 
-  document.getElementById('app-logo').innerHTML            = cfg.logo;
   document.getElementById('app-title').textContent         = cfg.title;
   document.getElementById('section-doc-title').textContent = cfg.sectionTitle;
   document.getElementById('label-doc-no').textContent      = cfg.noLabel;
@@ -252,7 +251,7 @@ function renderItems(newId=null){
       <td><input type="number" min="0" value="${item.qty}" style="text-align:right" oninput="setItem(${item.id},'qty',+this.value)"></td>
       <td><input type="number" min="0" value="${item.price}" style="text-align:right" oninput="setItem(${item.id},'price',+this.value)"></td>
       <td class="subtotal-cell">${fmt(sub)}</td>
-      <td><button type="button" class="del-btn" onclick="removeItem(${item.id})"><i class="fa-solid fa-trash-can"></i></button></td>
+      <td><button type="button" class="del-btn" onclick="removeItem(${item.id})">×</button></td>
     </tr>`;
   }).join('');
 }
@@ -540,8 +539,8 @@ function renderListPanel(){
     return `<div class="saved-card ${isActive ? 'active-doc' : ''}" onclick="loadSnapshot(${snap.id})">
       <div class="saved-card-top">
         <div class="saved-card-name" title="${esc(snap.name)}">${isActive ? '📝 ' : ''}${esc(snap.name)}</div>
-        <button type="button" class="saved-card-btn" onclick="event.stopPropagation();downloadSavedById(${snap.id})" title="PCにファイル保存"><i class="fa-solid fa-download"></i></button>
-        <button type="button" class="saved-card-btn del" onclick="event.stopPropagation();deleteSnapshot(${snap.id})" title="削除"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="saved-card-btn" onclick="event.stopPropagation();downloadSavedById(${snap.id})" title="PCにファイル保存">⬇</button>
+        <button type="button" class="saved-card-btn del" onclick="event.stopPropagation();deleteSnapshot(${snap.id})" title="削除">✕</button>
       </div>
       <div class="saved-card-meta">
         <span class="saved-card-badge ${cfg.badgeClass}">${cfg.docName}</span>
@@ -643,7 +642,7 @@ function confirmSave(){
   if(!name){ showToast('⚠️ 書類名を入力してください'); return; }
 
   const isOverwrite = currentDocId !== null &&
-    document.querySelector('input[name="save-mode"][value="overwrite"]')?.value === 'overwrite';
+    document.querySelector('input[name="save-mode"]:checked')?.value === 'overwrite';
 
   const list = getSavedList();
   let snap;
