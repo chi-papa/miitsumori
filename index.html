@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>書類作成</title>
-<link rel="icon" type="image/jpeg" href="img/favicon.jpg">
-<!-- Font Awesome 6 読み込み -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,13 +12,13 @@
 <!-- ===== HEADER ===== -->
 <div class="app-header">
   <div class="app-logo" id="app-logo" title="書類作成ツール">
-    <i class="fa-solid fa-file-invoice-dollar"></i>
+    <img src="./favicon.svg" alt="ロゴ">
   </div>
   <div class="app-title" id="app-title">見積書作成</div>
   <div class="editing-badge" id="editing-badge" style="display:none">
-    <span><i class="fa-solid fa-pen-to-square"></i> 編集中:</span>
+    <span>📝 編集中:</span>
     <span class="editing-badge-text" id="editing-badge-text"></span>
-    <button type="button" class="editing-badge-clear" onclick="clearCurrentDoc()" title="新規作成モードに戻す"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="editing-badge-clear" onclick="clearCurrentDoc()" title="新規作成モードに戻す">✕</button>
   </div>
   <div class="doc-type-wrap">
     <span class="doc-type-label">書類の種類</span>
@@ -31,22 +29,22 @@
       <option value="receipt">💴 領収書</option>
     </select>
     <button type="button" class="btn btn-sm" onclick="newDocument()" title="内容をクリアして新しい書類を作成">
-      <i class="fa-solid fa-wand-magic-sparkles"></i><span>新規作成</span>
+      <span>✨</span><span>新規作成</span>
     </button>
     <button type="button" class="btn btn-sm" onclick="document.getElementById('open-doc-input').click()">
-      <i class="fa-solid fa-folder-open"></i><span>PCから開く</span>
+      <span>📂</span><span>PCから開く</span>
     </button>
     <input type="file" id="open-doc-input" accept=".json" style="display:none" onchange="openDocFromFile(event)">
     <button type="button" class="btn btn-sm" id="list-open-btn" onclick="openListPanel()">
-      <i class="fa-solid fa-list-check"></i><span>保存リスト</span>
+      <span>📋</span><span>保存リスト</span>
       <span id="list-count-badge" style="display:none;background:var(--accent);color:#fff;border-radius:20px;font-size:10px;padding:1px 6px;font-weight:700"></span>
     </button>
   </div>
 </div>
 
 <div class="tabs">
-  <button type="button" class="tab active" id="tab-edit" onclick="switchTab('edit')"><i class="fa-solid fa-pen-field"></i> 編集</button>
-  <button type="button" class="tab" id="tab-preview" onclick="switchTab('preview')"><i class="fa-solid fa-eye"></i> プレビュー</button>
+  <button type="button" class="tab active" id="tab-edit" onclick="switchTab('edit')">✏️ 編集</button>
+  <button type="button" class="tab" id="tab-preview" onclick="switchTab('preview')">👁 プレビュー</button>
 </div>
 
 <!-- ===== EDIT ===== -->
@@ -112,8 +110,8 @@
       <div class="section-header" style="margin-bottom:0.75rem">
         <div class="section-title">発行者情報</div>
         <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-sm" style="padding:3px 8px;font-size:11px" onclick="exportIssuerProfile()" title="発行者・口座・インボイス番号をPCに保存"><i class="fa-solid fa-floppy-disk"></i> 保存</button>
-          <button type="button" class="btn btn-sm" style="padding:3px 8px;font-size:11px" onclick="document.getElementById('import-issuer-input').click()" title="保存した発行者ファイルを読み込む"><i class="fa-solid fa-folder-open"></i> 読込</button>
+          <button type="button" class="btn btn-sm" style="padding:3px 8px;font-size:11px" onclick="exportIssuerProfile()" title="発行者・口座・インボイス番号をPCに保存">💾 保存</button>
+          <button type="button" class="btn btn-sm" style="padding:3px 8px;font-size:11px" onclick="document.getElementById('import-issuer-input').click()" title="保存した発行者ファイルを読み込む">📂 読込</button>
           <input type="file" id="import-issuer-input" accept=".json" style="display:none" onchange="importIssuerProfile(event)">
         </div>
       </div>
@@ -139,9 +137,9 @@
   <div class="section" id="section-shops">
     <div class="section-title">ご購入方法</div>
     <div class="shops">
-      <label class="shop-label"><input type="checkbox" id="shop-rakuten"> <i class="fa-solid fa-store" style="color:#bf0000"></i> 楽天ショップ</label>
-      <label class="shop-label"><input type="checkbox" id="shop-yahoo"> <i class="fa-solid fa-bag-shopping" style="color:#ff0033"></i> Yahoo!ショッピング</label>
-      <label class="shop-label"><input type="checkbox" id="shop-other"> <i class="fa-solid fa-cart-shopping"></i> その他</label>
+      <label class="shop-label"><input type="checkbox" id="shop-rakuten"> 楽天ショップ</label>
+      <label class="shop-label"><input type="checkbox" id="shop-yahoo"> Yahoo!ショッピング</label>
+      <label class="shop-label"><input type="checkbox" id="shop-other"> その他</label>
       <input id="shop-other-text" placeholder="その他の購入方法"
         style="font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:20px;width:200px">
     </div>
@@ -191,7 +189,7 @@
       </thead>
       <tbody id="items-body"></tbody>
     </table>
-    <button type="button" class="add-item-btn" onclick="addItem('', 1, 0, true)"><i class="fa-solid fa-plus"></i> 品目を追加</button>
+    <button type="button" class="add-item-btn" onclick="addItem('', 1, 0, true)">＋ 品目を追加</button>
     <div class="tax-summary">
       <div class="tax-row" id="row-subtotal"><span id="label-subtotal">小計（税抜）</span><span id="sum-subtotal">¥0</span></div>
       <div class="tax-row" id="row-tax"><span id="label-tax">消費税（10%）</span><span id="sum-tax">¥0</span></div>
@@ -206,9 +204,9 @@
   </div>
 
   <div class="actions">
-    <button type="button" class="btn" onclick="openSaveModal()"><i class="fa-solid fa-floppy-disk"></i><span id="btn-save-label">書類を保存</span></button>
-    <button type="button" class="btn" onclick="switchTab('preview')"><span>プレビューを見る</span><i class="fa-solid fa-arrow-right"></i></button>
-    <button type="button" class="btn-primary" onclick="printPDF()"><i class="fa-solid fa-print"></i><span>PDF作成・印刷（A4縦1枚）</span></button>
+    <button type="button" class="btn" onclick="openSaveModal()"><span>💾</span><span id="btn-save-label">書類を保存</span></button>
+    <button type="button" class="btn" onclick="switchTab('preview')"><span>プレビューを見る →</span></button>
+    <button type="button" class="btn-primary" onclick="printPDF()"><span>🖨</span><span>PDF作成・印刷（A4縦1枚）</span></button>
   </div>
 </div>
 
@@ -216,9 +214,9 @@
 <div id="pane-preview" style="display:none" class="pane-anim">
   <div id="pane-preview-content"></div>
   <div class="actions" style="margin-top:1.25rem;align-items:center">
-    <span style="font-size:12px;color:var(--text-hint);margin-right:auto"><i class="fa-solid fa-circle-info"></i> 印刷できない場合は Ctrl+P（Mac: ⌘+P）をお試しください</span>
-    <button type="button" class="btn" onclick="switchTab('edit')"><i class="fa-solid fa-arrow-left"></i><span>編集に戻る</span></button>
-    <button type="button" class="btn-primary" onclick="printPDF()"><i class="fa-solid fa-print"></i><span>PDF作成・印刷（A4縦1枚）</span></button>
+    <span style="font-size:12px;color:var(--text-hint);margin-right:auto">印刷できない場合は Ctrl+P（Mac: ⌘+P）をお試しください</span>
+    <button type="button" class="btn" onclick="switchTab('edit')"><span>← 編集に戻る</span></button>
+    <button type="button" class="btn-primary" onclick="printPDF()"><span>🖨</span><span>PDF作成・印刷（A4縦1枚）</span></button>
   </div>
 </div>
 
@@ -228,23 +226,23 @@
 <!-- ===== SAVED LIST PANEL ===== -->
 <div class="list-panel" id="list-panel">
   <div class="list-panel-header">
-    <div class="list-panel-title"><i class="fa-solid fa-folder-tree"></i> 保存済み書類</div>
-    <button type="button" class="list-panel-close" onclick="closeListPanel()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="list-panel-title">📋 保存済み書類</div>
+    <button type="button" class="list-panel-close" onclick="closeListPanel()">✕</button>
   </div>
   <div class="list-panel-search">
     <input class="list-search-input" id="list-search-input" placeholder="🔍 書類名・会社名・番号で検索..." oninput="renderListPanel()">
   </div>
   <div class="list-panel-body" id="list-panel-body"></div>
   <div class="list-panel-footer">
-    <button type="button" class="btn" onclick="document.getElementById('open-doc-input').click()" style="width:100%"><i class="fa-solid fa-folder-open"></i><span>PCのファイルから呼び出す</span></button>
-    <button type="button" class="btn-primary" onclick="openSaveModal()" style="width:100%"><i class="fa-solid fa-floppy-disk"></i><span>現在の書類を保存</span></button>
+    <button type="button" class="btn" onclick="document.getElementById('open-doc-input').click()" style="width:100%"><span>📂</span><span>PCのファイルから呼び出す</span></button>
+    <button type="button" class="btn-primary" onclick="openSaveModal()" style="width:100%"><span>💾</span><span>現在の書類を保存</span></button>
   </div>
 </div>
 
 <!-- ===== SAVE MODAL ===== -->
 <div class="modal-backdrop" id="save-modal">
   <div class="modal">
-    <div class="modal-title"><i class="fa-solid fa-cloud-arrow-up"></i> 書類を保存する</div>
+    <div class="modal-title">書類を保存する</div>
     <div class="modal-mode-group" id="save-mode-group" style="display:none">
       <label class="modal-radio">
         <input type="radio" name="save-mode" value="overwrite" checked onchange="onSaveModeChange()">
